@@ -1,0 +1,11 @@
+{
+	"play": {
+		"title": "play.labor.city",
+		"description": "The interactive city sandbox.",
+		"canvas-placeholder": "Canvas loading…"
+	},
+	"metadata": {
+		"title": "play.labor.city",
+		"description": "The interactive city sandbox"
+	}
+}
