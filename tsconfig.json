@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@labor-city/city-renderer": ["packages/city-renderer/src"],
+      "@labor-city/ui": ["packages/ui/src"],
+      "@labor-city/shared": ["packages/shared/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist", ".next"]
+}
