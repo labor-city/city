@@ -1,0 +1,28 @@
+---
+import { t, type Lang } from "@/i18n/translations";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="contact" data-testid="cta-section" class="bg-brand-700 py-24">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      {t(lang, "cta.title")}
+    </h2>
+    <p class="mt-6 text-lg leading-relaxed text-brand-100">
+      {t(lang, "cta.subtitle")}
+    </p>
+    <div class="mt-10">
+      <a
+        href="#"
+        class="inline-flex items-center justify-center rounded-lg bg-white px-8 py-4 text-base font-semibold text-brand-700 shadow-sm transition-colors hover:bg-brand-50"
+      >
+        {t(lang, "cta.button")}
+      </a>
+    </div>
+  </div>
+</section>

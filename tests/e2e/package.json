@@ -1,0 +1,21 @@
+{
+  "name": "@labor-city/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:update-snapshots": "playwright test --update-snapshots",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.51.1",
+    "axe-core": "^4.10.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

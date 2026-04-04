@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import CityPreviewIsland from "@/components/CityPreviewIsland";
+import ValueProps from "@/components/ValueProps.astro";
+import FeaturesGrid from "@/components/FeaturesGrid.astro";
+import CTASection from "@/components/CTASection.astro";
+
+const lang = "en" as const;
+---
+
+<BaseLayout
+  title="labor.city — Platform for the future of work"
+  description="Connect workers, companies, and governments in a smart urban ecosystem. Real-time data and smart matching for the labor market."
+  lang={lang}
+>
+  <HeroSection lang={lang} />
+  <div class="relative -mt-4">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="flex justify-center lg:justify-end lg:-mt-20 lg:pr-12">
+        <CityPreviewIsland client:visible />
+      </div>
+    </div>
+  </div>
+  <ValueProps lang={lang} />
+  <FeaturesGrid lang={lang} />
+  <CTASection lang={lang} />
+</BaseLayout>

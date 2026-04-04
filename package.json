@@ -1,0 +1,30 @@
+{
+  "name": "labor-city",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tests/e2e"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "npm run test --workspace=tests/e2e",
+    "test:e2e:update-snapshots": "npm run test:update-snapshots --workspace=tests/e2e",
+    "lighthouse": "lhci autorun"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@11.11.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.10",
+    "@lhci/cli": "^0.14.0",
+    "turbo": "^2.9.3"
+  }
+}

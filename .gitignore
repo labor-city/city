@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.turbo/
+.astro/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Playwright
+tests/e2e/playwright-report/
+tests/e2e/test-results/

@@ -1,0 +1,21 @@
+{
+  "name": "@labor-city/assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./sprites/*": "./sprites/*",
+    "./atlas.json": "./sprites/atlas.json"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-sprites.mjs",
+    "build": "tsc && npm run generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

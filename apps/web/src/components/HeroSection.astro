@@ -1,0 +1,45 @@
+---
+import { t, type Lang } from "@/i18n/translations";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section data-testid="hero" class="relative overflow-hidden bg-gradient-to-b from-brand-950 to-brand-800 pt-32 pb-20">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="text-center lg:text-left">
+        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          {t(lang, "hero.title")}
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-brand-200">
+          {t(lang, "hero.subtitle")}
+        </p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
+          <a
+            href="#contact"
+            data-testid="hero-cta"
+            class="inline-flex items-center justify-center rounded-lg bg-accent-500 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-accent-600"
+          >
+            {t(lang, "hero.cta.primary")}
+          </a>
+          <a
+            href="#features"
+            class="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            {t(lang, "hero.cta.secondary")}
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div id="city-preview-container" class="w-full max-w-lg overflow-hidden rounded-xl shadow-2xl">
+          <!-- CityPreview React island mounted here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

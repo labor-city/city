@@ -1,0 +1,21 @@
+---
+import { t, type Lang } from "@/i18n/translations";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-gray-100 bg-gray-50 py-12">
+  <div class="mx-auto max-w-7xl px-6 text-center">
+    <p class="text-xl font-bold text-brand-700">
+      labor<span class="text-accent-500">.city</span>
+    </p>
+    <p class="mt-4 text-sm text-gray-500">
+      &copy; {year} labor.city. {t(lang, "footer.rights")}
+    </p>
+  </div>
+</footer>

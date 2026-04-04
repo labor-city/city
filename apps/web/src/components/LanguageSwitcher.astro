@@ -1,0 +1,37 @@
+---
+import { languages, type Lang } from "@/i18n/translations";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const otherLang = lang === "pt" ? "en" : "pt";
+const otherPath = lang === "pt" ? "/en" : "/";
+---
+
+<span data-testid="lang-switcher">
+  <a
+    href={otherPath}
+    hreflang={otherLang}
+    data-testid={`lang-switcher-${otherLang}`}
+    class="inline-flex items-center gap-1.5 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+    aria-label={`Switch to ${languages[otherLang]}`}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"
+      ></path>
+    </svg>
+    {languages[otherLang]}
+  </a>
+</span>
