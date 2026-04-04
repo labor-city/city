@@ -473,17 +473,8 @@
     "scale": "1"
   },
   "animations": {
-    "char_dev1_idle": [
-      "char_dev1_idle1",
-      "char_dev1_idle2"
-    ],
-    "char_dev2_idle": [
-      "char_dev2_idle1",
-      "char_dev2_idle2"
-    ],
-    "char_dev3_idle": [
-      "char_dev3_idle1",
-      "char_dev3_idle2"
-    ]
+    "char_dev1_idle": ["char_dev1_idle1", "char_dev1_idle2"],
+    "char_dev2_idle": ["char_dev2_idle1", "char_dev2_idle2"],
+    "char_dev3_idle": ["char_dev3_idle1", "char_dev3_idle2"]
   }
 }

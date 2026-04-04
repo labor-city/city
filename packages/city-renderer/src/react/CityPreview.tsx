@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { CityRenderer } from '../CityRenderer.js';
-import type { CityRendererConfig } from '../engine/types.js';
+import { useEffect, useRef } from "react";
+import { CityRenderer } from "../CityRenderer.js";
+import type { CityRendererConfig } from "../engine/types.js";
 
 export interface CityPreviewProps {
   /** Width in CSS pixels (default: 800) */
@@ -47,7 +47,7 @@ export function CityPreview({
     rendererRef.current = renderer;
 
     renderer.init(el).catch((err) => {
-      console.error('[CityPreview] Failed to initialize:', err);
+      console.error("[CityPreview] Failed to initialize:", err);
     });
 
     return () => {
@@ -71,8 +71,8 @@ export function CityPreview({
       style={{
         width,
         height,
-        overflow: 'hidden',
-        borderRadius: '8px',
+        overflow: "hidden",
+        borderRadius: "8px",
         ...style,
       }}
     />

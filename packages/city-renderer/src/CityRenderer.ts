@@ -1,11 +1,11 @@
-import { Application, Container } from 'pixi.js';
-import { AnimationManager } from './animations/AnimationManager.js';
-import { Camera } from './camera/Camera.js';
-import { createIsoConfig } from './engine/projection.js';
-import type { AnimationDef, CityRendererConfig, IsoConfig, TileMapData } from './engine/types.js';
-import { TileMapRenderer } from './map/TileMapRenderer.js';
-import { PREVIEW_ANIMATIONS, PREVIEW_MAP } from './map/previewMap.js';
-import { SpriteLoader } from './sprites/SpriteLoader.js';
+import { Application, Container } from "pixi.js";
+import { AnimationManager } from "./animations/AnimationManager.js";
+import { Camera } from "./camera/Camera.js";
+import { createIsoConfig } from "./engine/projection.js";
+import type { AnimationDef, CityRendererConfig, IsoConfig, TileMapData } from "./engine/types.js";
+import { PREVIEW_ANIMATIONS, PREVIEW_MAP } from "./map/previewMap.js";
+import { TileMapRenderer } from "./map/TileMapRenderer.js";
+import { SpriteLoader } from "./sprites/SpriteLoader.js";
 
 /**
  * Main city renderer — orchestrates PixiJS app, tile rendering,
@@ -31,8 +31,8 @@ export class CityRenderer {
       autoScroll: config.autoScroll ?? true,
       autoScrollSpeed: config.autoScrollSpeed ?? 15,
       backgroundColor: config.backgroundColor ?? 0x1a1a2e,
-      atlasUrl: config.atlasUrl ?? '',
-      preferredRenderer: config.preferredRenderer ?? 'webgl',
+      atlasUrl: config.atlasUrl ?? "",
+      preferredRenderer: config.preferredRenderer ?? "webgl",
       resolution: config.resolution ?? Math.min(window.devicePixelRatio, 2),
     };
 
@@ -59,10 +59,7 @@ export class CityRenderer {
     if (this.config.atlasUrl) {
       await this.spriteLoader.loadAtlas(this.config.atlasUrl);
     } else {
-      this.spriteLoader.generatePlaceholders(
-        this.config.tileWidth,
-        this.config.tileHeight,
-      );
+      this.spriteLoader.generatePlaceholders(this.config.tileWidth, this.config.tileHeight);
     }
 
     // Set up isometric config
@@ -144,20 +141,20 @@ export class CityRenderer {
     const canvas = this.app.canvas;
 
     // Pointer-based pan
-    canvas.addEventListener('pointerdown', (e: PointerEvent) => {
+    canvas.addEventListener("pointerdown", (e: PointerEvent) => {
       this.camera.startDrag(e.clientX, e.clientY);
       canvas.setPointerCapture(e.pointerId);
     });
 
-    canvas.addEventListener('pointermove', (e: PointerEvent) => {
+    canvas.addEventListener("pointermove", (e: PointerEvent) => {
       this.camera.moveDrag(e.clientX, e.clientY);
     });
 
-    canvas.addEventListener('pointerup', () => {
+    canvas.addEventListener("pointerup", () => {
       this.camera.endDrag();
     });
 
-    canvas.addEventListener('pointercancel', () => {
+    canvas.addEventListener("pointercancel", () => {
       this.camera.endDrag();
     });
   }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.4.10/schema.json",
   "linter": {
     "enabled": true,
     "rules": {
@@ -20,15 +20,19 @@
     }
   },
   "files": {
-    "includes": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.json"],
-    "ignore": [
-      "node_modules",
-      "dist",
-      ".astro",
-      ".turbo",
-      ".lighthouseci",
-      "tests/e2e/playwright-report",
-      "tests/e2e/__snapshots__"
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.json",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/.astro",
+      "!**/.turbo",
+      "!**/.lighthouseci",
+      "!**/tests/e2e/playwright-report",
+      "!**/tests/e2e/__snapshots__"
     ]
   }
 }

@@ -13,15 +13,15 @@
  * via a minimal PNG encoder (no dependencies).
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { deflateSync } from 'node:zlib';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { deflateSync } from "node:zlib";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..');
-const SPRITES_DIR = join(ROOT, 'sprites');
-const INDIVIDUAL_DIR = join(SPRITES_DIR, 'individual');
+const ROOT = join(__dirname, "..");
+const SPRITES_DIR = join(ROOT, "sprites");
+const INDIVIDUAL_DIR = join(SPRITES_DIR, "individual");
 
 // Ensure output dirs
 mkdirSync(INDIVIDUAL_DIR, { recursive: true });
@@ -31,20 +31,20 @@ mkdirSync(INDIVIDUAL_DIR, { recursive: true });
 // ---------------------------------------------------------------------------
 
 function crc32(buf) {
-  let crc = 0xFFFFFFFF;
+  let crc = 0xffffffff;
   for (let i = 0; i < buf.length; i++) {
     crc ^= buf[i];
     for (let j = 0; j < 8; j++) {
-      crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
     }
   }
-  return (crc ^ 0xFFFFFFFF) >>> 0;
+  return (crc ^ 0xffffffff) >>> 0;
 }
 
 function pngChunk(type, data) {
   const len = Buffer.alloc(4);
   len.writeUInt32BE(data.length);
-  const typeB = Buffer.from(type, 'ascii');
+  const typeB = Buffer.from(type, "ascii");
   const crcB = Buffer.alloc(4);
   const combined = Buffer.concat([typeB, data]);
   crcB.writeUInt32BE(crc32(combined));
@@ -80,14 +80,9 @@ function encodePNG(width, height, rgbaBuffer) {
   ihdr[12] = 0; // interlace
 
   const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  const iend = pngChunk('IEND', Buffer.alloc(0));
+  const iend = pngChunk("IEND", Buffer.alloc(0));
 
-  return Buffer.concat([
-    sig,
-    pngChunk('IHDR', ihdr),
-    pngChunk('IDAT', compressed),
-    iend,
-  ]);
+  return Buffer.concat([sig, pngChunk("IHDR", ihdr), pngChunk("IDAT", compressed), iend]);
 }
 
 // ---------------------------------------------------------------------------
@@ -95,8 +90,8 @@ function encodePNG(width, height, rgbaBuffer) {
 // ---------------------------------------------------------------------------
 
 function hexToRGBA(hex) {
-  if (!hex || hex === '' || hex === 'transparent') return [0, 0, 0, 0];
-  const h = hex.replace('#', '');
+  if (!hex || hex === "" || hex === "transparent") return [0, 0, 0, 0];
+  const h = hex.replace("#", "");
   if (h.length === 6) {
     return [
       parseInt(h.slice(0, 2), 16),
@@ -121,8 +116,8 @@ function hexToRGBA(hex) {
 // ---------------------------------------------------------------------------
 
 // Shorthand palette refs
-const _ = ''; // transparent
-const O = '#2A2A2A'; // outline
+const _ = ""; // transparent
+const O = "#2A2A2A"; // outline
 
 // --- GROUND TILES (64x32 isometric diamond) ---
 
@@ -156,61 +151,71 @@ function makeIsoDiamond(w, h, topColor, leftColor, rightColor) {
 
 const tiles = [
   {
-    name: 'tile_grass',
-    category: 'tiles',
+    name: "tile_grass",
+    category: "tiles",
     width: 64,
     height: 32,
-    pixels: makeIsoDiamond(64, 32, '#7EC850', '#5DAE3B', '#3D8C2A'),
+    pixels: makeIsoDiamond(64, 32, "#7EC850", "#5DAE3B", "#3D8C2A"),
   },
   {
-    name: 'tile_pavement',
-    category: 'tiles',
+    name: "tile_pavement",
+    category: "tiles",
     width: 64,
     height: 32,
-    pixels: makeIsoDiamond(64, 32, '#C8C0B8', '#A8A098', '#888078'),
+    pixels: makeIsoDiamond(64, 32, "#C8C0B8", "#A8A098", "#888078"),
   },
   {
-    name: 'tile_road_h',
-    category: 'tiles',
+    name: "tile_road_h",
+    category: "tiles",
     width: 64,
     height: 32,
     pixels: (() => {
-      const p = makeIsoDiamond(64, 32, '#5A5A5A', '#4A4A4A', '#3E3E3E');
+      const p = makeIsoDiamond(64, 32, "#5A5A5A", "#4A4A4A", "#3E3E3E");
       // Add center road marking
       for (let x = 20; x < 44; x++) {
-        if (p[15]?.[x] && p[15][x] !== _) p[15][x] = '#F0E8D8';
-        if (p[16]?.[x] && p[16][x] !== _) p[16][x] = '#F0E8D8';
+        if (p[15]?.[x] && p[15][x] !== _) p[15][x] = "#F0E8D8";
+        if (p[16]?.[x] && p[16][x] !== _) p[16][x] = "#F0E8D8";
       }
       return p;
     })(),
   },
   {
-    name: 'tile_road_v',
-    category: 'tiles',
+    name: "tile_road_v",
+    category: "tiles",
     width: 64,
     height: 32,
     pixels: (() => {
-      const p = makeIsoDiamond(64, 32, '#5A5A5A', '#4A4A4A', '#3E3E3E');
+      const p = makeIsoDiamond(64, 32, "#5A5A5A", "#4A4A4A", "#3E3E3E");
       // Vertical road marking (iso-rotated)
       for (let y = 8; y < 24; y++) {
-        if (p[y]?.[31] && p[y][31] !== _) p[y][31] = '#F0E8D8';
-        if (p[y]?.[32] && p[y][32] !== _) p[y][32] = '#F0E8D8';
+        if (p[y]?.[31] && p[y][31] !== _) p[y][31] = "#F0E8D8";
+        if (p[y]?.[32] && p[y][32] !== _) p[y][32] = "#F0E8D8";
       }
       return p;
     })(),
   },
   {
-    name: 'tile_intersection',
-    category: 'tiles',
+    name: "tile_intersection",
+    category: "tiles",
     width: 64,
     height: 32,
-    pixels: makeIsoDiamond(64, 32, '#5A5A5A', '#4A4A4A', '#3E3E3E'),
+    pixels: makeIsoDiamond(64, 32, "#5A5A5A", "#4A4A4A", "#3E3E3E"),
   },
 ];
 
 // --- BUILDINGS (isometric boxes) ---
 
-function makeIsoBuilding(w, h, wallColor, wallShade, roofColor, windowColor, windowDarkColor, floors, opts = {}) {
+function makeIsoBuilding(
+  w,
+  h,
+  wallColor,
+  wallShade,
+  roofColor,
+  windowColor,
+  windowDarkColor,
+  floors,
+  opts = {},
+) {
   const pixels = Array.from({ length: h }, () => Array(w).fill(_));
   const midX = Math.floor(w / 2);
   const roofH = Math.floor(h * 0.15);
@@ -227,7 +232,7 @@ function makeIsoBuilding(w, h, wallColor, wallShade, roofColor, windowColor, win
 
   // Left wall
   for (let y = roofH; y < h; y++) {
-    const wallStart = Math.max(0, Math.floor(midX - (w * 0.45)));
+    const wallStart = Math.max(0, Math.floor(midX - w * 0.45));
     for (let x = wallStart; x < midX; x++) {
       if (pixels[y][x] === _) pixels[y][x] = wallShade;
     }
@@ -235,7 +240,7 @@ function makeIsoBuilding(w, h, wallColor, wallShade, roofColor, windowColor, win
 
   // Right wall
   for (let y = roofH; y < h; y++) {
-    for (let x = midX; x < Math.min(w, Math.floor(midX + (w * 0.45))); x++) {
+    for (let x = midX; x < Math.min(w, Math.floor(midX + w * 0.45)); x++) {
       if (pixels[y][x] === _) pixels[y][x] = wallColor;
     }
   }
@@ -299,7 +304,9 @@ function makeIsoBuilding(w, h, wallColor, wallShade, roofColor, windowColor, win
     // Find bottom-most non-transparent pixel in each column and outline it
     for (let y = h - 1; y >= 0; y--) {
       if (pixels[y][x] !== _) {
-        if (y + 1 < h && pixels[y + 1][x] === _) pixels[y + 1]?.[x] !== undefined && (pixels[Math.min(y + 1, h - 1)][x] = O);
+        if (y + 1 < h && pixels[y + 1][x] === _ && pixels[y + 1]?.[x] !== undefined) {
+          pixels[Math.min(y + 1, h - 1)][x] = O;
+        }
         break;
       }
     }
@@ -310,51 +317,61 @@ function makeIsoBuilding(w, h, wallColor, wallShade, roofColor, windowColor, win
 
 const buildings = [
   {
-    name: 'building_office',
-    category: 'buildings',
+    name: "building_office",
+    category: "buildings",
     width: 64,
     height: 80,
-    pixels: makeIsoBuilding(64, 80, '#E8E0D8', '#C8C0B8', '#888078', '#6BB3D9', '#4A8DB7', 4, { accentColor: '#4A90D9' }),
+    pixels: makeIsoBuilding(64, 80, "#E8E0D8", "#C8C0B8", "#888078", "#6BB3D9", "#4A8DB7", 4, {
+      accentColor: "#4A90D9",
+    }),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'building_apartment',
-    category: 'buildings',
+    name: "building_apartment",
+    category: "buildings",
     width: 56,
     height: 72,
-    pixels: makeIsoBuilding(56, 72, '#F5D6B8', '#D9B89A', '#C85A3A', '#87CEEB', '#5A9AB5', 3),
+    pixels: makeIsoBuilding(56, 72, "#F5D6B8", "#D9B89A", "#C85A3A", "#87CEEB", "#5A9AB5", 3),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'building_startup',
-    category: 'buildings',
+    name: "building_startup",
+    category: "buildings",
     width: 64,
     height: 64,
-    pixels: makeIsoBuilding(64, 64, '#F0F0F0', '#D0D0D0', '#2E6BA6', '#4A90D9', '#2E6BA6', 2, { accentColor: '#E85D75', doorColor: '#2E6BA6' }),
+    pixels: makeIsoBuilding(64, 64, "#F0F0F0", "#D0D0D0", "#2E6BA6", "#4A90D9", "#2E6BA6", 2, {
+      accentColor: "#E85D75",
+      doorColor: "#2E6BA6",
+    }),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'building_coffee',
-    category: 'buildings',
+    name: "building_coffee",
+    category: "buildings",
     width: 48,
     height: 48,
-    pixels: makeIsoBuilding(48, 48, '#8B6F47', '#6B5237', '#C85A3A', '#F5E6C8', '#D9C8A0', 1, { doorColor: '#5A4230', accentColor: '#F5A623' }),
+    pixels: makeIsoBuilding(48, 48, "#8B6F47", "#6B5237", "#C85A3A", "#F5E6C8", "#D9C8A0", 1, {
+      doorColor: "#5A4230",
+      accentColor: "#F5A623",
+    }),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'building_warehouse',
-    category: 'buildings',
+    name: "building_warehouse",
+    category: "buildings",
     width: 64,
     height: 56,
-    pixels: makeIsoBuilding(64, 56, '#A09888', '#807870', '#6E6E6E', '#87CEEB', '#5A9AB5', 2, { doorColor: '#5A5A5A' }),
+    pixels: makeIsoBuilding(64, 56, "#A09888", "#807870", "#6E6E6E", "#87CEEB", "#5A9AB5", 2, {
+      doorColor: "#5A5A5A",
+    }),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'building_park',
-    category: 'buildings',
+    name: "building_park",
+    category: "buildings",
     width: 48,
     height: 40,
-    pixels: makeIsoBuilding(48, 40, '#8B7355', '#6B5237', '#5DAE3B', '#A3D977', '#7EC850', 0),
+    pixels: makeIsoBuilding(48, 40, "#8B7355", "#6B5237", "#5DAE3B", "#A3D977", "#7EC850", 0),
     anchor: { x: 0.5, y: 1.0 },
   },
 ];
@@ -366,34 +383,34 @@ function makeCharacter(shirtColor, pantsColor, skinColor, hairColor) {
   const H = hairColor;
   const T = shirtColor;
   const P = pantsColor;
-  const Sh = '#3E3E3E'; // shoes
+  const Sh = "#3E3E3E"; // shoes
 
   // 16x24 character facing south-east (isometric)
   return [
-    [_,_,_,_,_,_,H,H,H,H,_,_,_,_,_,_],
-    [_,_,_,_,_,H,H,H,H,H,H,_,_,_,_,_],
-    [_,_,_,_,_,H,H,H,H,H,H,_,_,_,_,_],
-    [_,_,_,_,_,S,S,S,S,S,S,_,_,_,_,_],
-    [_,_,_,_,_,S,O,S,S,O,S,_,_,_,_,_],
-    [_,_,_,_,_,S,S,S,S,S,S,_,_,_,_,_],
-    [_,_,_,_,_,_,S,S,S,S,_,_,_,_,_,_],
-    [_,_,_,_,_,_,_,S,S,_,_,_,_,_,_,_],
-    [_,_,_,_,_,T,T,T,T,T,T,_,_,_,_,_],
-    [_,_,_,_,T,T,T,T,T,T,T,T,_,_,_,_],
-    [_,_,_,S,T,T,T,T,T,T,T,T,S,_,_,_],
-    [_,_,_,S,T,T,T,T,T,T,T,T,S,_,_,_],
-    [_,_,_,S,_,T,T,T,T,T,T,_,S,_,_,_],
-    [_,_,_,_,_,T,T,T,T,T,T,_,_,_,_,_],
-    [_,_,_,_,_,_,T,T,T,T,_,_,_,_,_,_],
-    [_,_,_,_,_,P,P,P,P,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,P,P,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,Sh,Sh,_,_,Sh,Sh,_,_,_,_,_],
-    [_,_,_,_,Sh,Sh,Sh,_,_,Sh,Sh,Sh,_,_,_,_],
-    [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_],
+    [_, _, _, _, _, _, H, H, H, H, _, _, _, _, _, _],
+    [_, _, _, _, _, H, H, H, H, H, H, _, _, _, _, _],
+    [_, _, _, _, _, H, H, H, H, H, H, _, _, _, _, _],
+    [_, _, _, _, _, S, S, S, S, S, S, _, _, _, _, _],
+    [_, _, _, _, _, S, O, S, S, O, S, _, _, _, _, _],
+    [_, _, _, _, _, S, S, S, S, S, S, _, _, _, _, _],
+    [_, _, _, _, _, _, S, S, S, S, _, _, _, _, _, _],
+    [_, _, _, _, _, _, _, S, S, _, _, _, _, _, _, _],
+    [_, _, _, _, _, T, T, T, T, T, T, _, _, _, _, _],
+    [_, _, _, _, T, T, T, T, T, T, T, T, _, _, _, _],
+    [_, _, _, S, T, T, T, T, T, T, T, T, S, _, _, _],
+    [_, _, _, S, T, T, T, T, T, T, T, T, S, _, _, _],
+    [_, _, _, S, _, T, T, T, T, T, T, _, S, _, _, _],
+    [_, _, _, _, _, T, T, T, T, T, T, _, _, _, _, _],
+    [_, _, _, _, _, _, T, T, T, T, _, _, _, _, _, _],
+    [_, _, _, _, _, P, P, P, P, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, P, P, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, Sh, Sh, _, _, Sh, Sh, _, _, _, _, _],
+    [_, _, _, _, Sh, Sh, Sh, _, _, Sh, Sh, Sh, _, _, _, _],
+    [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _],
   ];
 }
 
@@ -403,83 +420,83 @@ function makeCharacterIdle2(shirtColor, pantsColor, skinColor, hairColor) {
   const H = hairColor;
   const T = shirtColor;
   const P = pantsColor;
-  const Sh = '#3E3E3E';
+  const Sh = "#3E3E3E";
 
   return [
-    [_,_,_,_,_,_,H,H,H,H,_,_,_,_,_,_],
-    [_,_,_,_,_,H,H,H,H,H,H,_,_,_,_,_],
-    [_,_,_,_,_,H,H,H,H,H,H,_,_,_,_,_],
-    [_,_,_,_,_,S,S,S,S,S,S,_,_,_,_,_],
-    [_,_,_,_,_,S,O,S,S,O,S,_,_,_,_,_],
-    [_,_,_,_,_,S,S,S,S,S,S,_,_,_,_,_],
-    [_,_,_,_,_,_,S,S,S,S,_,_,_,_,_,_],
-    [_,_,_,_,_,_,_,S,S,_,_,_,_,_,_,_],
-    [_,_,_,_,_,T,T,T,T,T,T,_,_,_,_,_],
-    [_,_,_,S,T,T,T,T,T,T,T,T,S,_,_,_],
-    [_,_,S,S,T,T,T,T,T,T,T,T,S,S,_,_],
-    [_,_,_,_,T,T,T,T,T,T,T,T,_,_,_,_],
-    [_,_,_,_,_,T,T,T,T,T,T,_,_,_,_,_],
-    [_,_,_,_,_,T,T,T,T,T,T,_,_,_,_,_],
-    [_,_,_,_,_,_,T,T,T,T,_,_,_,_,_,_],
-    [_,_,_,_,_,P,P,P,P,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,P,P,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,P,P,_,_,P,P,_,_,_,_,_],
-    [_,_,_,_,_,Sh,Sh,_,_,Sh,Sh,_,_,_,_,_],
-    [_,_,_,_,Sh,Sh,Sh,_,_,Sh,Sh,Sh,_,_,_,_],
-    [_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_],
+    [_, _, _, _, _, _, H, H, H, H, _, _, _, _, _, _],
+    [_, _, _, _, _, H, H, H, H, H, H, _, _, _, _, _],
+    [_, _, _, _, _, H, H, H, H, H, H, _, _, _, _, _],
+    [_, _, _, _, _, S, S, S, S, S, S, _, _, _, _, _],
+    [_, _, _, _, _, S, O, S, S, O, S, _, _, _, _, _],
+    [_, _, _, _, _, S, S, S, S, S, S, _, _, _, _, _],
+    [_, _, _, _, _, _, S, S, S, S, _, _, _, _, _, _],
+    [_, _, _, _, _, _, _, S, S, _, _, _, _, _, _, _],
+    [_, _, _, _, _, T, T, T, T, T, T, _, _, _, _, _],
+    [_, _, _, S, T, T, T, T, T, T, T, T, S, _, _, _],
+    [_, _, S, S, T, T, T, T, T, T, T, T, S, S, _, _],
+    [_, _, _, _, T, T, T, T, T, T, T, T, _, _, _, _],
+    [_, _, _, _, _, T, T, T, T, T, T, _, _, _, _, _],
+    [_, _, _, _, _, T, T, T, T, T, T, _, _, _, _, _],
+    [_, _, _, _, _, _, T, T, T, T, _, _, _, _, _, _],
+    [_, _, _, _, _, P, P, P, P, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, P, P, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, P, P, _, _, P, P, _, _, _, _, _],
+    [_, _, _, _, _, Sh, Sh, _, _, Sh, Sh, _, _, _, _, _],
+    [_, _, _, _, Sh, Sh, Sh, _, _, Sh, Sh, Sh, _, _, _, _],
+    [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _],
   ];
 }
 
 const characters = [
   {
-    name: 'char_dev1_idle1',
-    category: 'characters',
+    name: "char_dev1_idle1",
+    category: "characters",
     width: 16,
     height: 24,
-    pixels: makeCharacter('#4A90D9', '#3E3E5A', '#F5D6B8', '#3A2A1A'),
+    pixels: makeCharacter("#4A90D9", "#3E3E5A", "#F5D6B8", "#3A2A1A"),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'char_dev1_idle2',
-    category: 'characters',
+    name: "char_dev1_idle2",
+    category: "characters",
     width: 16,
     height: 24,
-    pixels: makeCharacterIdle2('#4A90D9', '#3E3E5A', '#F5D6B8', '#3A2A1A'),
+    pixels: makeCharacterIdle2("#4A90D9", "#3E3E5A", "#F5D6B8", "#3A2A1A"),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'char_dev2_idle1',
-    category: 'characters',
+    name: "char_dev2_idle1",
+    category: "characters",
     width: 16,
     height: 24,
-    pixels: makeCharacter('#E85D75', '#5A5A6E', '#D9A87A', '#8B6F47'),
+    pixels: makeCharacter("#E85D75", "#5A5A6E", "#D9A87A", "#8B6F47"),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'char_dev2_idle2',
-    category: 'characters',
+    name: "char_dev2_idle2",
+    category: "characters",
     width: 16,
     height: 24,
-    pixels: makeCharacterIdle2('#E85D75', '#5A5A6E', '#D9A87A', '#8B6F47'),
+    pixels: makeCharacterIdle2("#E85D75", "#5A5A6E", "#D9A87A", "#8B6F47"),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'char_dev3_idle1',
-    category: 'characters',
+    name: "char_dev3_idle1",
+    category: "characters",
     width: 16,
     height: 24,
-    pixels: makeCharacter('#5DAE3B', '#8B7355', '#A0785A', '#2E2E2E'),
+    pixels: makeCharacter("#5DAE3B", "#8B7355", "#A0785A", "#2E2E2E"),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'char_dev3_idle2',
-    category: 'characters',
+    name: "char_dev3_idle2",
+    category: "characters",
     width: 16,
     height: 24,
-    pixels: makeCharacterIdle2('#5DAE3B', '#8B7355', '#A0785A', '#2E2E2E'),
+    pixels: makeCharacterIdle2("#5DAE3B", "#8B7355", "#A0785A", "#2E2E2E"),
     anchor: { x: 0.5, y: 1.0 },
   },
 ];
@@ -487,11 +504,11 @@ const characters = [
 // --- DECORATIONS ---
 
 function makeTree() {
-  const T = '#8B6F47';
-  const Ts = '#6B5237';
-  const L = '#5DAE3B';
-  const Ll = '#7EC850';
-  const Ld = '#3D8C2A';
+  const T = "#8B6F47";
+  const Ts = "#6B5237";
+  const L = "#5DAE3B";
+  const Ll = "#7EC850";
+  const Ld = "#3D8C2A";
 
   // 24x32 tree
   const pixels = Array.from({ length: 32 }, () => Array(24).fill(_));
@@ -505,7 +522,12 @@ function makeTree() {
   }
 
   // Canopy (layered circles)
-  const canopyCenter = [[12, 10], [10, 12], [14, 12], [12, 14]];
+  const canopyCenter = [
+    [12, 10],
+    [10, 12],
+    [14, 12],
+    [12, 14],
+  ];
   for (let y = 2; y < 22; y++) {
     for (let x = 2; x < 22; x++) {
       const dx = x - 12;
@@ -523,9 +545,9 @@ function makeTree() {
 }
 
 function makeLamppost() {
-  const P = '#5A5A5A';
-  const Lt = '#F5E6C8';
-  const G = '#FFF8E0';
+  const P = "#5A5A5A";
+  const Lt = "#F5E6C8";
+  const G = "#FFF8E0";
 
   // 8x32 lamppost
   const pixels = Array.from({ length: 32 }, () => Array(8).fill(_));
@@ -537,25 +559,44 @@ function makeLamppost() {
   }
 
   // Light housing
-  pixels[4][2] = P; pixels[4][3] = P; pixels[4][4] = P; pixels[4][5] = P;
-  pixels[5][2] = P; pixels[5][3] = P; pixels[5][4] = P; pixels[5][5] = P;
+  pixels[4][2] = P;
+  pixels[4][3] = P;
+  pixels[4][4] = P;
+  pixels[4][5] = P;
+  pixels[5][2] = P;
+  pixels[5][3] = P;
+  pixels[5][4] = P;
+  pixels[5][5] = P;
 
   // Light glow
-  pixels[2][2] = G; pixels[2][3] = G; pixels[2][4] = G; pixels[2][5] = G;
-  pixels[3][1] = G; pixels[3][2] = Lt; pixels[3][3] = Lt; pixels[3][4] = Lt; pixels[3][5] = Lt; pixels[3][6] = G;
+  pixels[2][2] = G;
+  pixels[2][3] = G;
+  pixels[2][4] = G;
+  pixels[2][5] = G;
+  pixels[3][1] = G;
+  pixels[3][2] = Lt;
+  pixels[3][3] = Lt;
+  pixels[3][4] = Lt;
+  pixels[3][5] = Lt;
+  pixels[3][6] = G;
 
   // Base
-  pixels[30][2] = P; pixels[30][5] = P;
-  pixels[31][1] = P; pixels[31][2] = P; pixels[31][3] = P;
-  pixels[31][4] = P; pixels[31][5] = P; pixels[31][6] = P;
+  pixels[30][2] = P;
+  pixels[30][5] = P;
+  pixels[31][1] = P;
+  pixels[31][2] = P;
+  pixels[31][3] = P;
+  pixels[31][4] = P;
+  pixels[31][5] = P;
+  pixels[31][6] = P;
 
   return pixels;
 }
 
 function makeBench() {
-  const W = '#A08060';
-  const Ws = '#806848';
-  const Lg = '#5A5A5A';
+  const W = "#A08060";
+  const Ws = "#806848";
+  const Lg = "#5A5A5A";
 
   // 24x16 bench (isometric view)
   const pixels = Array.from({ length: 16 }, () => Array(24).fill(_));
@@ -582,32 +623,38 @@ function makeBench() {
     pixels[y][19] = Lg;
   }
   // Feet
-  pixels[15][3] = Lg; pixels[15][4] = Lg; pixels[15][5] = Lg; pixels[15][6] = Lg;
-  pixels[15][17] = Lg; pixels[15][18] = Lg; pixels[15][19] = Lg; pixels[15][20] = Lg;
+  pixels[15][3] = Lg;
+  pixels[15][4] = Lg;
+  pixels[15][5] = Lg;
+  pixels[15][6] = Lg;
+  pixels[15][17] = Lg;
+  pixels[15][18] = Lg;
+  pixels[15][19] = Lg;
+  pixels[15][20] = Lg;
 
   return pixels;
 }
 
 const decorations = [
   {
-    name: 'deco_tree',
-    category: 'decorations',
+    name: "deco_tree",
+    category: "decorations",
     width: 24,
     height: 32,
     pixels: makeTree(),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'deco_lamppost',
-    category: 'decorations',
+    name: "deco_lamppost",
+    category: "decorations",
     width: 8,
     height: 32,
     pixels: makeLamppost(),
     anchor: { x: 0.5, y: 1.0 },
   },
   {
-    name: 'deco_bench',
-    category: 'decorations',
+    name: "deco_bench",
+    category: "decorations",
     width: 24,
     height: 16,
     pixels: makeBench(),
@@ -632,7 +679,7 @@ function renderSprite(sprite) {
   for (let y = 0; y < height; y++) {
     const row = pixels[y] || [];
     for (let x = 0; x < width; x++) {
-      const color = row[x] || '';
+      const color = row[x] || "";
       const [r, g, b, a] = hexToRGBA(color);
       const idx = (y * width + x) * 4;
       buf[idx] = r;
@@ -688,8 +735,8 @@ const atlasWidth = maxAtlasWidth;
 const atlasHeight = shelfY + shelfH;
 
 // Round up to power of 2 for GPU texture
-const po2Height = Math.pow(2, Math.ceil(Math.log2(atlasHeight)));
-const po2Width = Math.pow(2, Math.ceil(Math.log2(atlasWidth)));
+const po2Height = 2 ** Math.ceil(Math.log2(atlasHeight));
+const po2Width = 2 ** Math.ceil(Math.log2(atlasWidth));
 
 // Render atlas
 const atlasBuf = Buffer.alloc(po2Width * po2Height * 4); // all transparent
@@ -709,7 +756,7 @@ for (const sprite of renderedSprites) {
 }
 
 const atlasPng = encodePNG(po2Width, po2Height, atlasBuf);
-writeFileSync(join(SPRITES_DIR, 'atlas.png'), atlasPng);
+writeFileSync(join(SPRITES_DIR, "atlas.png"), atlasPng);
 console.log(`\nAtlas: ${po2Width}x${po2Height} → sprites/atlas.png`);
 
 // ---------------------------------------------------------------------------
@@ -732,23 +779,23 @@ for (const sprite of renderedSprites) {
 const atlas = {
   frames,
   meta: {
-    app: '@labor-city/assets',
-    version: '0.1.0',
-    image: 'atlas.png',
-    format: 'RGBA8888',
+    app: "@labor-city/assets",
+    version: "0.1.0",
+    image: "atlas.png",
+    format: "RGBA8888",
     size: { w: po2Width, h: po2Height },
-    scale: '1',
+    scale: "1",
   },
   animations: {
-    char_dev1_idle: ['char_dev1_idle1', 'char_dev1_idle2'],
-    char_dev2_idle: ['char_dev2_idle1', 'char_dev2_idle2'],
-    char_dev3_idle: ['char_dev3_idle1', 'char_dev3_idle2'],
+    char_dev1_idle: ["char_dev1_idle1", "char_dev1_idle2"],
+    char_dev2_idle: ["char_dev2_idle1", "char_dev2_idle2"],
+    char_dev3_idle: ["char_dev3_idle1", "char_dev3_idle2"],
   },
 };
 
-writeFileSync(join(SPRITES_DIR, 'atlas.json'), JSON.stringify(atlas, null, 2));
-console.log('Atlas JSON → sprites/atlas.json');
-console.log('\nDone! Generated:');
+writeFileSync(join(SPRITES_DIR, "atlas.json"), JSON.stringify(atlas, null, 2));
+console.log("Atlas JSON → sprites/atlas.json");
+console.log("\nDone! Generated:");
 console.log(`  - ${allSprites.length} individual sprites`);
 console.log(`  - 1 packed atlas (${po2Width}x${po2Height})`);
 console.log(`  - 3 character idle animations`);

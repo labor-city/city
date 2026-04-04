@@ -1,10 +1,7 @@
 {
   "ci": {
     "collect": {
-      "url": [
-        "http://localhost:4321/",
-        "http://localhost:4321/en/"
-      ],
+      "url": ["http://localhost:4321/", "http://localhost:4321/en/"],
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop",
