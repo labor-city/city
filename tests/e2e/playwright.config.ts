@@ -64,10 +64,11 @@ export default defineConfig({
 
   webServer: process.env["CI"]
     ? {
-        command: "npm run preview --workspace=apps/web",
+        command: "npm run build --workspace=apps/web && npm run preview --workspace=apps/web",
         url: BASE_URL,
+        cwd: "../..",
         reuseExistingServer: false,
-        timeout: 60_000,
+        timeout: 120_000,
       }
     : undefined,
 });
