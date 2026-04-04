@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
 /**
@@ -8,7 +11,13 @@ import { expect, test } from "@playwright/test";
  *
  * Each project in playwright.config.ts maps to a viewport size, so we get
  * one baseline per breakpoint automatically.
+ *
+ * These tests are skipped when no snapshot baselines exist yet.
+ * Generate baselines with: npm run test:e2e:update-snapshots
  */
+
+const snapshotsDir = join(dirname(fileURLToPath(import.meta.url)), "__snapshots__");
+const hasBaselines = existsSync(snapshotsDir);
 
 const LOCALES = ["/", "/en/"] as const;
 
@@ -16,6 +25,7 @@ for (const locale of LOCALES) {
   const label = locale === "/" ? "pt" : "en";
 
   test.describe(`Visual regression – ${label.toUpperCase()}`, () => {
+    test.skip(!hasBaselines, "No snapshot baselines found. Run: npm run test:e2e:update-snapshots");
     test("full page matches snapshot", async ({ page }, testInfo) => {
       await page.goto(locale);
 
