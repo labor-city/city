@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/numora",
-      "destination": "/numora/",
+      "destination": "https://labor.city/numora/",
       "permanent": false
     },
     {
-      "source": "/numora/play",
-      "destination": "/numora/play/",
+      "source": "/numora/:path*",
+      "destination": "https://labor.city/numora/:path*",
       "permanent": false
     }
   ],
@@ -29,6 +29,16 @@
           "value": "no-cache"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/independents/catalog.json",
+      "destination": "https://labor.city/independents/catalog.json"
+    },
+    {
+      "source": "/independents/:developer/:game/:path*",
+      "destination": "https://labor.city/independents/:developer/:game/:path*"
     }
   ]
 }
