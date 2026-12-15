@@ -1,0 +1,72 @@
+[
+  {
+    "id": "arcade",
+    "name": "The Arcade",
+    "color": "#C3F784",
+    "desc": "Our playable worlds",
+    "x": 0,
+    "y": 0,
+    "w": 7,
+    "h": 5,
+    "items": [
+      {
+        "name": "Numora",
+        "status": "Playable prototype",
+        "href": "/numora/"
+      }
+    ]
+  },
+  {
+    "id": "lab",
+    "name": "The Lab",
+    "color": "#B0A6DF",
+    "desc": "Experiments and prototypes",
+    "x": 8,
+    "y": 0,
+    "w": 6,
+    "h": 5,
+    "items": [
+      {
+        "name": "Geometry",
+        "status": "Concept"
+      },
+      {
+        "name": "Dungeon",
+        "status": "Exploration"
+      }
+    ]
+  },
+  {
+    "id": "forge",
+    "name": "The Forge",
+    "color": "#E9B78A",
+    "desc": "Engines and tools",
+    "x": 15,
+    "y": 0,
+    "w": 7,
+    "h": 5,
+    "items": []
+  },
+  {
+    "id": "commons",
+    "name": "The Commons",
+    "color": "#85B2A7",
+    "desc": "Community and collaboration",
+    "x": 0,
+    "y": 6,
+    "w": 10,
+    "h": 6,
+    "items": []
+  },
+  {
+    "id": "independents",
+    "name": "The Independents",
+    "color": "#D9BD82",
+    "desc": "Curated independent games",
+    "x": 11,
+    "y": 6,
+    "w": 11,
+    "h": 6,
+    "items": []
+  }
+]

@@ -1,0 +1,3 @@
+# City map — Genesis 0.2
+
+Canonical top-down SVG map, original orthographic roofs and road grid inspired by classic urban games. Five clickable districts, active district in color and others grayscale. Responsive fallback district links. Only real projects occupy lots; empty plots indicate expansion. Independent catalog consumed from /independents/catalog.json, same source as the showcase. The concept branch uses the same district dataset snapshot; future work should make the concept fetch the canonical district data too. No live backend API deployed. No Numora changes. Overflow counts represent projects beyond visible lot capacity. No fake community population.
