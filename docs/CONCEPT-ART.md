@@ -1,0 +1,3 @@
+# Illustrated concept
+
+The concept uses the original full-color pixel-art city as the map, with a grayscale SVG filter and a colored clip for the selected neighborhood. The interactive polygons are approximate and need visual alignment in browser. Numora is a landmark within Arcade. Text navigation remains available on mobile. The painted scenery is illustrative, not a count of real projects; actual counts use the shared catalog. Upload the original optimized 1448×1086 WebP to `apps/genesis/concept-map/city-art.webp` on branch concept. Until that file exists, the UI explicitly falls back to the former vector map. Main remains untouched. Future: break artwork into layered sprites for dynamic growth, and refine typography and district art.

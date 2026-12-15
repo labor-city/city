@@ -1,20 +1,29 @@
 'use strict';
-(async()=>{const host=document.querySelector('[data-concept-map]');if(!host)return;
-const selected=host.dataset.district||'',ns='http://www.w3.org/2000/svg',S=(tag,a={},t)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);if(t!==undefined)e.textContent=t;return e};
-const ds=await fetch('/concept-map/districts.json').then(r=>{if(!r.ok)throw Error('districts');return r.json()});
-try{const r=await fetch('/independents/catalog.json');if(r.ok){const c=await r.json();ds.find(d=>d.id==='independents').items=c.games.map(g=>({name:g.title,status:'Published',href:'/independents/'+encodeURIComponent(g.developer.slug)+'/'+encodeURIComponent(g.slug)+'/'}))}}catch{}
-const svg=S('svg',{viewBox:'0 0 1120 650',role:'group','aria-label':'Interactive isometric city map'}),P=(x,y,z=0)=>[440+(x-y)*36,65+(x+y)*18-z],pts=(a)=>a.map(p=>P(...p).join(',')).join(' '),poly=(g,a,fill,stroke='#29372c',extra={})=>g.append(S('polygon',{points:pts(a),fill,stroke,'stroke-width':1,...extra}));
-svg.append(S('rect',{width:1120,height:650,fill:'#101817'}));
-const base=S('g');svg.append(base);
-poly(base,[[-1,-1],[23,-1],[23,13],[-1,13]],'#253b33','#65816b');
-poly(base,[[-1,13],[23,13],[23,13,-16],[-1,13,-16]],'#182820');poly(base,[[23,-1],[23,13],[23,13,-16],[23,-1,-16]],'#14231c');
-for(let x=-1;x<23;x++)for(let y=-1;y<13;y++){const road=x===7||x===14||y===5||x===10&&y>=6;poly(base,[[x,y],[x+1,y],[x+1,y+1],[x,y+1]],road?'#46554c':(x+y)%2?'#263c31':'#2c4335',road?'#58645b':'#30483a');if(road)base.append(S('path',{d:'M'+P(x+.2,y+.5).join(' ')+'L'+P(x+.8,y+.5).join(' '),stroke:'#829184','stroke-width':1,'stroke-dasharray':'3 4'}))}
-function block(g,x,y,w,h,z,color){poly(g,[[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],color,'#101817');poly(g,[[x,y+h,z],[x+w,y+h,z],[x+w,y+h],[x,y+h]],color,'#101817',{'fill-opacity':.55});poly(g,[[x+w,y,z],[x+w,y+h,z],[x+w,y+h],[x+w,y]],color,'#101817',{'fill-opacity':.32});}
-for(const d of ds){const a=S('a',{href:'/'+d.id+'/',tabindex:0,class:'region'+(selected&&selected!==d.id?' muted':''),'aria-label':d.name+', '+d.items.length+' projects'});if(selected===d.id)a.setAttribute('aria-current','page');a.append(S('title',{},d.name+' — '+d.desc));poly(a,[[d.x,d.y],[d.x+d.w,d.y],[d.x+d.w,d.y+d.h],[d.x,d.y+d.h]],d.color,d.color,{class:'outline','fill-opacity':.18,'stroke-width':2});
-const plots=[];for(let y=0;y<d.h;y+=2)for(let x=0;x<d.w;x+=2)if(x+1.7<=d.w&&y+1.7<=d.h)plots.push([d.x+x+.14,d.y+y+.14]);for(let i=0;i<plots.length;i++){const [x,y]=plots[i],item=d.items[i];poly(a,[[x,y],[x+1.5,y],[x+1.5,y+1.5],[x,y+1.5]],'#29372c',d.color,{'stroke-opacity':.45,'stroke-dasharray':item?'none':'3 3'});if(item){const col=d.id==='arcade'?'#85B2A7':d.color;block(a,x+.15,y+.16,1.16,1.15,d.id==='arcade'?55:28+i%3*8,col);if(d.id==='arcade')block(a,x+.48,y+.45,.48,.48,82,'#D79786');const [tx,ty]=P(x+.7,y+.8,d.id==='arcade'?96:45+i%3*8);a.append(S('text',{x:tx,y:ty,fill:'#f1f5eb','font-size':11,'font-weight':700,'text-anchor':'middle',stroke:'#121814','stroke-width':2,'paint-order':'stroke'},item.name.slice(0,22)));}else if(i%3===2){const [tx,ty]=P(x+.8,y+.8);a.append(S('circle',{cx:tx,cy:ty-6,r:5,fill:'#69866b',opacity:.7}));}}
-const [tx,ty]=P(d.x+d.w/2,d.y+d.h/2,10);const labelWidth=d.name.length*8+32;a.append(S('rect',{x:tx-labelWidth/2,y:ty-16,width:labelWidth,height:30,rx:4,fill:'#121814',stroke:d.color,'stroke-width':1.4}));a.append(S('text',{x:tx,y:ty+3,fill:d.color,'font-size':14,'font-family':'system-ui','font-weight':750,'text-anchor':'middle'},d.name));if(d.items.length>plots.length)a.append(S('text',{x:tx,y:ty+26,fill:'#f1f5eb','font-size':11,'text-anchor':'middle'},'+'+(d.items.length-plots.length)+' more'));svg.append(a)}
-// Fit every district and ground edge inside the responsive viewBox.
-svg.setAttribute('viewBox','-65 0 1360 760');host.replaceChildren(svg);
-const n=document.createElement('div');n.className='map-note';n.textContent='CONCEPT / ISOMETRIC · SELECT ANY DISTRICT · OCCUPIED LOTS REPRESENT PROJECTS · EMPTY LOTS RESERVED FOR GROWTH';host.append(n);
-const key=document.querySelector('[data-district-links]');if(key){for(const d of ds){const a=key.querySelector('[data-id="'+d.id+'"]');if(a){a.querySelector('small').textContent=d.desc+' · '+d.items.length+(d.id==='independents'?' approved games':' projects')}}}
-})().catch(()=>{const n=document.querySelector('[data-map-status]');if(n)n.textContent='Map unavailable. Use the district links below.'});
+(async()=>{
+const host=document.querySelector('[data-concept-map]');if(!host)return;
+const src='/concept-map/city-art.webp',img=new Image();img.src=src;
+try{await img.decode()}catch{
+  const s=document.createElement('script');s.src='/concept-map/map-fallback.js';document.head.append(s);
+  const n=document.createElement('p');n.className='art-pending';n.textContent='Illustrated city artwork pending installation; showing the interactive development map.';host.before(n);return;
+}
+const selected=host.dataset.district||'',NS='http://www.w3.org/2000/svg';
+const S=(tag,a={},t)=>{const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(t!==undefined)e.textContent=t;return e};
+const regions=[
+{id:'arcade',name:'The Arcade',color:'#E7A1F5',shape:'75,315 164,229 372,240 472,322 501,411 387,496 251,476 130,423',label:[283,295]},
+{id:'lab',name:'The Lab',color:'#7BDDE9',shape:'379,230 510,154 723,156 855,236 893,345 777,408 645,365 501,411 472,322',label:[706,208]},
+{id:'forge',name:'The Forge',color:'#E9B78A',shape:'855,236 995,158 1198,181 1384,298 1428,408 1325,485 1110,478 990,399 893,345',label:[1135,289]},
+{id:'commons',name:'The Commons',color:'#C3F784',shape:'501,411 645,365 777,408 893,345 990,399 1019,500 878,618 720,655 579,572 387,496',label:[700,487]},
+{id:'independents',name:'The Independents',color:'#F0D683',shape:'1019,500 1110,478 1325,485 1434,540 1435,726 1245,825 1070,756 921,742 878,618',label:[1196,554]},
+{id:'numora',name:'Numora',color:'#DFA8DB',shape:'17,615 131,486 251,476 387,496 579,572 620,675 502,795 332,828 147,775',label:[302,574],href:'https://labor.city/numora/'}
+];
+const svg=S('svg',{viewBox:'0 125 1448 961',role:'group','aria-label':'Illustrated interactive Labor City map',class:'illustrated-city'}),defs=S('defs');
+const filter=S('filter',{id:'desaturate'});filter.append(S('feColorMatrix',{type:'saturate',values:0}));defs.append(filter);
+for(const r of regions){const clip=S('clipPath',{id:'zone-'+r.id});clip.append(S('polygon',{points:r.shape}));defs.append(clip)}svg.append(defs);
+const picture=(attrs={})=>S('image',{href:src,x:0,y:0,width:1448,height:1086,...attrs});
+svg.append(picture(selected?{filter:'url(#desaturate)'}:{}));
+for(const r of regions){const active=selected===r.id||(selected==='arcade'&&r.id==='numora');if(selected&&active)svg.append(picture({'clip-path':'url(#zone-'+r.id+')'}));
+const a=S('a',{href:r.href||'/'+r.id+'/',tabindex:0,class:'art-region'+(active?' active':''),'aria-label':r.name});if(active&&!r.href)a.setAttribute('aria-current','page');
+a.append(S('title',{},r.name),S('polygon',{points:r.shape,class:'art-hit',fill:'transparent',stroke:r.color,'stroke-width':active?3:0,'stroke-linejoin':'round'}));svg.append(a)}
+host.replaceChildren(svg);const note=document.createElement('div');note.className='map-note';note.textContent='ILLUSTRATED CITY · CLICK OR TAP ANY DISTRICT · CONCEPT ART, NOT A LITERAL COUNT OF PROJECTS';host.append(note);
+try{const d=await fetch('/concept-map/districts.json').then(r=>r.json());const c=await fetch('/independents/catalog.json').then(r=>r.json());d.find(x=>x.id==='independents').items=c.games;for(const x of d){const a=document.querySelector('[data-id="'+x.id+'"] small');if(a)a.textContent=x.desc+' · '+x.items.length+(x.id==='independents'?' approved games':' projects')}}catch{}
+})().catch(()=>{const n=document.querySelector('[data-map-status]');if(n)n.textContent='Map unavailable. Use district links.'});
