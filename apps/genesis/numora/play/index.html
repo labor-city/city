@@ -1,0 +1,251 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4ede1"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/numora/manifest.webmanifest"><link rel="apple-touch-icon" href="/numora/icon.svg"><style>*{box-sizing:border-box} :root{font-family:system-ui,sans-serif;color:#354d46;background:#f4ede1;--ink:#354d46}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 85% 23%,#f8d9b4 0,transparent 23%),linear-gradient(155deg,#f8f1e6,#e1e3d5)}main{max-width:620px;margin:auto;padding:20px 20px max(18px,env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between}.brand{font-size:29px;letter-spacing:7px;text-align:center}.brand span{display:block;font-size:8px;letter-spacing:2px;margin-top:3px}button{font:inherit;color:inherit;border:0;border-radius:12px;padding:12px;background:#fff9ee;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #305e76}button:disabled{opacity:.38;cursor:default}header button{width:44px;height:44px;font-size:19px}h1{font-weight:450;font-size:27px;margin:6px 0 14px}small,.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#586d64}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff9efb8;border-radius:18px;padding:14px;text-align:center}.stats strong{display:block;font-size:30px;font-weight:500}.stats span{font-size:10px;letter-spacing:1.4px}.scene{position:relative;overflow:hidden;margin:18px -8px 0;padding:16px 12px 12px;border-radius:24px;background:linear-gradient(150deg,#fff8eb66,#e4dfce88)}.scene:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 45%,#c9cdbb66 45%,#c9cdbb66 61%,transparent 61%);pointer-events:none}.board{position:relative;display:flex;gap:12px;align-items:flex-end;justify-content:center;min-height:245px}.tower{flex:1;min-width:0;max-width:100px;display:flex;align-items:stretch;flex-direction:column;justify-content:end;gap:2px;padding-right:8px}.tile{position:relative;border-radius:2px;padding:0;height:var(--tileh,35px);min-height:26px;background:var(--c);font-size:19px;font-weight:550;box-shadow:inset 0 1px #ffffff55;transition:transform .15s,filter .15s}.tile:after{content:'';position:absolute;top:0;left:100%;width:8px;height:100%;background:#354d4640;transform:skewY(-35deg);transform-origin:top left;pointer-events:none}.tile:first-child:before{content:'';position:absolute;left:0;bottom:100%;width:100%;height:6px;background:var(--c);filter:brightness(1.18);transform:skewX(-53deg);transform-origin:bottom left}.tile.selected{outline:2px solid #315f55;transform:translateY(-4px);z-index:1}.base{background:#a8ae9a;border-radius:3px;box-shadow:5px 5px #7b8b7e;padding:8px 2px;margin-top:5px;font-weight:650}.base.active{outline:3px solid #547b70}.base.dest{background:#e5c88e}.caption{text-align:center;font-size:12px;margin-top:8px}.status{min-height:55px;text-align:center;font-size:14px;padding:12px 3px;line-height:1.45}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.primary{background:#547b70;color:white;width:100%;margin-top:10px;padding:15px}.secondary{display:flex;gap:8px;margin-top:10px}.secondary button{flex:1;font-size:13px}footer{font-size:10px;letter-spacing:1px;text-align:center;margin-top:auto;padding-top:24px;color:#65766c}footer button{padding:5px 9px}dialog{border:0;border-radius:22px;background:#fff9ef;color:var(--ink);width:min(92vw,470px);max-height:85dvh;overflow:auto;padding:24px;box-shadow:0 20px 70px #30443b55}dialog::backdrop{background:#354d4677}dialog h2{font-weight:500}dialog p{line-height:1.5}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.levels button{border:1px solid #b4c1af;background:#e8e9dc}.levels span{display:block;font-size:11px;margin-top:4px}.stars{font-size:33px;color:#8c692d;letter-spacing:5px}#close{margin-top:16px;width:100%;border:1px solid #b4c1af}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(max-width:380px){main{padding:12px}.board{gap:8px}.tile{font-size:16px}.actions button{padding:10px 3px;font-size:13px}}
+ 
+:root{font-size:16px;color:#29423b;--ink:#29423b}main{padding-top:max(18px,env(safe-area-inset-top))}.brand{font-weight:600;font-size:30px;letter-spacing:5px}.brand span{font-size:10px;font-weight:650;letter-spacing:1.2px;color:#40584e}h1{font-size:29px;font-weight:700;line-height:1.2}small,.eyebrow{font-size:13px;font-weight:650;letter-spacing:1px;color:#40584e}.stats{padding:12px 6px;gap:3px}.stats strong{font-size:34px;font-weight:750;line-height:1.15}.stats span{font-size:12px;letter-spacing:.3px;font-weight:700}.tile{font-size:21px;font-weight:750;color:#233b34}.base{font-size:16px;font-weight:750;min-height:44px}.caption{font-size:13px;font-weight:600}.status{font-size:16px;font-weight:500;line-height:1.5;min-height:60px}button{font-size:16px;font-weight:650;line-height:1.3;min-height:44px}.actions button{padding:10px 4px;font-size:15px;font-weight:700}.primary{font-size:18px;font-weight:750;background:#41675c}.secondary button{font-size:15px;font-weight:700;padding:12px 5px}button:disabled{opacity:.55}footer{font-size:12px;font-weight:600;color:#40584e;letter-spacing:.6px}footer button{font-size:14px;padding:8px 12px}dialog h2{font-size:25px;font-weight:750;line-height:1.2;margin:8px 0 14px}dialog p{font-size:16px;font-weight:500;line-height:1.6}.levels button{font-size:19px;font-weight:750}.levels span{font-size:12px;font-weight:600}.install-mark{width:64px;height:64px;border-radius:17px;display:grid;place-items:center;background:#e4e9d9;color:#41675c;font-size:30px;font-weight:700;margin-bottom:16px}.install-actions{display:grid;gap:8px;margin-top:16px}.install-actions .primary{margin:0}.install-note{font-size:14px!important;color:#40584e}.install-secondary{border:1px solid #a9b9ac;background:transparent}.install-steps{padding-left:22px;line-height:1.7;font-size:16px;font-weight:550}.install-steps li{margin:7px 0}#installDialog{padding:24px}#install[hidden]{display:none!important}@media(max-width:380px){.tile{font-size:19px}.actions button{font-size:14px;padding:10px 2px}.stats span{font-size:11px}.caption{font-size:12px}.brand{font-size:27px}.brand span{font-size:9px}.secondary button{font-size:14px}} 
+</style><title>Numora — Web Spike</title></head><body><main><header><button id="map" aria-label="Mapa de fases">☷</button><div class="brand">numora<span>FIND HARMONY IN NUMBERS</span></div><button id="help" aria-label="Como jogar">?</button></header><section id="game"></section><footer>NUMORA · WEB SPIKE 0.2 <button id="install" hidden>Instalar</button></footer></main><dialog id="modal"><div id="modalbody"></div><button id="close">Fechar</button></dialog><dialog id="installDialog" aria-labelledby="installTitle"><div class="install-mark" aria-hidden="true">↗</div><div class="eyebrow">Sua jornada, onde quiser</div><h2 id="installTitle">Leve o Numora com você</h2><p>Adicione o Numora à tela de início para jogar como um aplicativo, em tela cheia e sem precisar abrir o navegador. Depois do primeiro carregamento, jogue também offline.</p><div id="installInstructions"></div><div class="install-actions"><button class="primary" id="installNow">Instalar Numora</button><button class="install-secondary" id="installLater">Agora não</button></div><p class="install-note">É gratuito e opcional. Você pode continuar jogando aqui.</p></dialog><script>(function(g){const E={}; E.value=t=>{if(!t.length||!/^\d+$/.test(t[0]))return null;let sum=0,term=+t[0];for(const x of t.slice(1)){if(!/^[+−×]\d+$/.test(x))return null;let n=+x.slice(1);if(x[0]==='×')term*=n;else{sum+=term;term=x[0]==='−'?-n:n}}return sum+term}; E.move=(b,a)=>{let {from,to,count,kind}=a;if(!Number.isInteger(count)||count<1||!b[from]||count>b[from].length)return null;let r=b.map(t=>t.slice());if(kind==='reverse'){if(count<2)return null;r[from].splice(0,count,...r[from].slice(0,count).reverse())}else if(kind==='transfer'&&from!==to&&r[to])r[to].unshift(...r[from].splice(0,count));else return null;return r};E.win=(b,p)=>b.findIndex(t=>t.length===p.h&&E.value(t)===p.target); E.solve=(b,p,limit=60000)=>{let q=[[b,[]]],seen=new Set([JSON.stringify(b)]);for(let i=0;i<q.length&&i<limit;i++){let [s,path]=q[i];if(E.win(s,p)>=0)return path;for(let f=0;f<s.length;f++)for(let n=1;n<=s[f].length;n++){let actions=[];if(n>1)actions.push({kind:'reverse',from:f,count:n});for(let t=0;t<s.length;t++)if(t!==f)actions.push({kind:'transfer',from:f,to:t,count:n});for(let a of actions){let r=E.move(s,a),k=JSON.stringify(r);if(!seen.has(k)){seen.add(k);q.push([r,[...path,a]]);if(q.length>limit)return null}}}}return null};g.Numora=E;if(typeof module!=='undefined')module.exports=E})(globalThis);
+</script><script>const LEVELS=[
+  {
+    "title": "Primeiro passo",
+    "world": "Origins",
+    "tier": "Relaxing",
+    "target": 10,
+    "h": 2,
+    "b": [
+      [
+        "5"
+      ],
+      [
+        "+5",
+        "+2"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Encontro",
+    "world": "Origins",
+    "tier": "Relaxing",
+    "target": 8,
+    "h": 2,
+    "b": [
+      [
+        "3"
+      ],
+      [
+        "+5",
+        "−2"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Pequeno equilíbrio",
+    "world": "Origins",
+    "tier": "Easy",
+    "target": 7,
+    "h": 3,
+    "b": [
+      [
+        "4",
+        "+5"
+      ],
+      [
+        "−2",
+        "3"
+      ],
+      [
+        "+1"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Reflexo",
+    "world": "Origins",
+    "tier": "Easy",
+    "target": 9,
+    "h": 3,
+    "b": [
+      [
+        "−2",
+        "+5",
+        "6"
+      ],
+      [
+        "3",
+        "+1"
+      ]
+    ],
+    "opt": 1
+  },
+  {
+    "title": "Jardim tranquilo",
+    "world": "Origins",
+    "tier": "Relaxing",
+    "target": 6,
+    "h": 2,
+    "b": [
+      [
+        "8"
+      ],
+      [
+        "−2",
+        "+3"
+      ],
+      [
+        "1"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Arcos de luz",
+    "world": "Echoes",
+    "tier": "Medium",
+    "target": 14,
+    "h": 3,
+    "b": [
+      [
+        "2",
+        "+4"
+      ],
+      [
+        "×3",
+        "−1"
+      ],
+      [
+        "5",
+        "+2"
+      ]
+    ],
+    "opt": 1
+  },
+  {
+    "title": "Eco",
+    "world": "Echoes",
+    "tier": "Easy",
+    "target": 12,
+    "h": 3,
+    "b": [
+      [
+        "×2",
+        "+3",
+        "6"
+      ],
+      [
+        "−2",
+        "4"
+      ]
+    ],
+    "opt": 1
+  },
+  {
+    "title": "Torre original",
+    "world": "Echoes",
+    "tier": "Medium",
+    "target": 25,
+    "h": 4,
+    "b": [
+      [
+        "5",
+        "−3",
+        "×7",
+        "+3",
+        "7"
+      ],
+      [
+        "+7",
+        "×3",
+        "−5",
+        "2",
+        "+2"
+      ],
+      [
+        "−2",
+        "×2",
+        "+5",
+        "3"
+      ],
+      [
+        "×5",
+        "−7"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Maré calma",
+    "world": "Tides",
+    "tier": "Relaxing",
+    "target": 15,
+    "h": 2,
+    "b": [
+      [
+        "5"
+      ],
+      [
+        "×3",
+        "+2"
+      ],
+      [
+        "7"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Horizonte",
+    "world": "Tides",
+    "tier": "Hard",
+    "target": 23,
+    "h": 4,
+    "b": [
+      [
+        "−2",
+        "×4"
+      ],
+      [
+        "+5",
+        "5"
+      ],
+      [
+        "3",
+        "×2",
+        "+1"
+      ],
+      [
+        "−3",
+        "7"
+      ]
+    ],
+    "opt": 2
+  },
+  {
+    "title": "Constelação",
+    "world": "Tides",
+    "tier": "Hard",
+    "target": 32,
+    "h": 5,
+    "b": [
+      [
+        "×3",
+        "+2",
+        "4"
+      ],
+      [
+        "−1",
+        "7"
+      ],
+      [
+        "+5",
+        "×4"
+      ],
+      [
+        "3",
+        "−2"
+      ]
+    ],
+    "opt": 3
+  }
+];
+if(typeof module!=="undefined")module.exports=LEVELS;
+</script><script>const E=Numora,$=id=>document.getElementById(id);let progress={};try{progress=JSON.parse(localStorage.getItem('numora-progress')||'{}')}catch{};let idx=0,b,history=[],sel=null,base=null,won=false,msg='';const save=()=>{try{localStorage.setItem('numora-progress',JSON.stringify(progress))}catch{}};function start(i){idx=i;b=LEVELS[i].b.map(t=>t.slice());history=[];sel=null;base=null;won=false;msg='Toque em um bloco para selecionar até o topo.';render()};function dialog(html){$('modalbody').innerHTML=html;if(!$('modal').open)$('modal').showModal()};$('close').onclick=()=>$('modal').close();function act(a){if(won)return;let r=E.move(b,a);if(!r)return;history.push(b);b=r;sel=null;base=a.kind==='transfer'?a.to:a.from;msg='Selecione outra peça ou uma base para validar.';render()};function select(i,n){if(won)return;sel=sel?.i===i&&sel.n===n?null:{i,n};base=i;msg=sel?`${n} bloco(s) selecionado(s). Toque em outra base para mover ou em Inverter.`:'Seleção removida.';render()};function tapBase(i){if(won)return;if(sel&&sel.i!==i)act({kind:'transfer',from:sel.i,to:i,count:sel.n});else{base=i;sel=null;msg=`Torre ${i+1} selecionada para validação.`;render()}};function validate(){if(won||base===null)return;let p=LEVELS[idx],t=b[base],v=E.value(t);if(t.length!==p.h||v!==p.target){msg=`Torre ${base+1}: ${t.length} de ${p.h} blocos. ${v===null?'Expressão inválida.':`Resultado ${v}, alvo ${p.target}.`}`;render();return}won=true;let m=history.length,s=m<=p.opt?3:m<=p.opt+2?2:1;let old=progress[idx]||{};progress[idx]={stars:Math.max(s,old.stars||0),best:Math.min(m,old.best??Infinity)};save();render();dialog(`<div class="eyebrow">Harmonia encontrada</div><h2>${t.join(' ')} = ${v}</h2><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p>${m} movimentos · ótimo comprovado: ${p.opt}</p><button class="primary" id="next">${idx+1<LEVELS.length?'Próxima fase':'Voltar ao mapa'}</button><button id="again">Jogar novamente</button>`);$('next').onclick=()=>{$('modal').close();idx+1<LEVELS.length?start(idx+1):showMap()};$('again').onclick=()=>{$('modal').close();start(idx)}};function render(){let p=LEVELS[idx];let max=Math.max(...b.map(t=>t.length));$('game').innerHTML=`<p class="eyebrow">${p.world} · ${idx+1}/${LEVELS.length} · ${p.tier}</p><h1>${p.title}</h1><div class="stats"><div><strong>${p.target}</strong><span>ALVO</span></div><div><strong>${p.h}</strong><span>ALTURA</span></div><div><strong>${history.length}</strong><span>MOVIMENTOS</span></div></div><div class="scene"><div class="board" style="--tileh:${Math.max(27,Math.min(40,225/max))}px">${b.map((t,i)=>`<div class="tower">${t.map((x,j)=>`<button class="tile ${sel?.i===i&&j<sel.n?'selected':''}" style="--c:${x[0]==='+'?'#d79786':x[0]==='−'?'#85b2a7':x[0]==='×'?'#d9bd82':'#aca0ca'}" data-t="${i}" data-n="${j+1}" aria-label="Torre ${i+1}, ${x}, selecionar ${j+1} blocos" ${won?'disabled':''}>${x}</button>`).join('')}<button class="base ${base===i?'active':''} ${sel&&sel.i!==i?'dest':''}" data-base="${i}" ${won?'disabled':''}>${sel&&sel.i!==i?'↓':'='} ${String.fromCharCode(65+i)}</button><div class="caption">${t.length} blocos</div></div>`).join('')}</div></div><div class="status" role="status">${msg}</div><div class="actions"><button id="reverse" ${!sel||sel.n<2||won?'disabled':''}>↕ Inverter</button><button id="undo" ${!history.length||won?'disabled':''}>↶ Desfazer</button><button id="reset">↻ Reiniciar</button></div><button class="primary" id="validate" ${base===null||won?'disabled':''}>Validar torre ${base===null?'':String.fromCharCode(65+base)}</button><div class="secondary"><button id="hint" ${won?'disabled':''}>◇ Dica gratuita</button><button id="skip" ${won?'disabled':''}>Pular fase →</button></div>`;document.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>select(+el.dataset.t,+el.dataset.n));document.querySelectorAll('[data-base]').forEach(el=>el.onclick=()=>tapBase(+el.dataset.base));$('reverse').onclick=()=>act({kind:'reverse',from:sel.i,count:sel.n});$('undo').onclick=()=>{b=history.pop();sel=null;base=null;msg='Movimento desfeito.';render()};$('reset').onclick=()=>start(idx);$('validate').onclick=validate;$('hint').onclick=()=>{let path=E.solve(b,p);if(path?.length){let a=path[0];sel={i:a.from,n:a.count};base=a.from;msg=a.kind==='reverse'?`Dica: inverta ${a.count} bloco(s) da torre ${a.from+1}.`:`Dica: mova ${a.count} bloco(s) da torre ${a.from+1} para a ${a.to+1}.`}else msg=path?'Uma torre já está correta. Selecione sua base e valide.':'Dica indisponível neste estado. Tente desfazer ou reiniciar.';render()};$('skip').onclick=()=>{dialog('<h2>Continue no seu ritmo</h2><p>No spike, os skips são gratuitos e não concedem estrelas. Você pode voltar depois.</p><button class="primary" id="confirmSkip">Pular esta fase</button>');$('confirmSkip').onclick=()=>{progress[idx]={...progress[idx],skipped:true};save();$('modal').close();idx+1<LEVELS.length?start(idx+1):showMap()}}};function showMap(){dialog(`<h2>Sua jornada</h2><p>Escolha qualquer fase neste protótipo.</p><div class="levels">${LEVELS.map((p,i)=>`<button data-level="${i}">${i+1}<span>${p.tier}</span><span>${progress[i]?.stars?'★'.repeat(progress[i].stars):progress[i]?.skipped?'Pulada':'—'}</span></button>`).join('')}</div>`);document.querySelectorAll('[data-level]').forEach(x=>x.onclick=()=>{$('modal').close();start(+x.dataset.level)})};$('map').onclick=showMap;$('help').onclick=()=>dialog('<h2>Como jogar</h2><p>Construa uma torre com o valor e a altura indicados. Leia do topo para a base. O primeiro bloco deve ser um número; os demais, operações. Multiplique antes de somar ou subtrair.</p><p>Toque em um bloco para selecionar todos os blocos acima dele, inclusive ele. Toque em outra base para mover o grupo sem alterar a ordem. Inverter troca a ordem do grupo selecionado. Cada ação custa um movimento.</p><p>Toque em uma base e depois em Validar. Desfaça livremente, sem tempo ou vidas.</p><p>Para instalar no iPhone: Safari → Compartilhar → Adicionar à Tela de Início. No Android, use o menu do navegador.</p>');let deferred;const installDialog=$('installDialog'),installButton=$('install');const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/i.test(navigator.userAgent);function rememberInstall(){try{localStorage.setItem('numora-install-dismissed',String(Date.now()))}catch{}}function wasDismissed(){try{return Date.now()-Number(localStorage.getItem('numora-install-dismissed')||0)<7*86400000}catch{return false}}function showInstall(){if(installed()||$('modal').open||installDialog.open)return;let instructions=$('installInstructions'),now=$('installNow');now.hidden=false;if(deferred){instructions.innerHTML='';now.textContent='Instalar Numora'}else if(ios){instructions.innerHTML='<ol class="install-steps"><li>Abra esta página no <strong>Safari</strong>.</li><li>Toque em <strong>Compartilhar</strong> (quadrado com seta para cima).</li><li>Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</li></ol>';now.hidden=true}else{instructions.innerHTML='<ol class="install-steps"><li>Abra o menu do navegador.</li><li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>, se disponível.</li></ol>';now.hidden=true}installDialog.showModal()}window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!installed())installButton.hidden=false});window.addEventListener('appinstalled',()=>{deferred=null;installButton.hidden=true;if(installDialog.open)installDialog.close()});installButton.onclick=showInstall;$('installLater').onclick=()=>{rememberInstall();installDialog.close()};installDialog.addEventListener('cancel',rememberInstall);$('installNow').onclick=async()=>{if(!deferred)return;const p=deferred;deferred=null;installDialog.close();try{await p.prompt();const result=await p.userChoice;if(result.outcome==='accepted')installButton.hidden=true;else rememberInstall()}catch{rememberInstall()}};if(!installed()){installButton.hidden=false;if(!wasDismissed()&&(ios||android||matchMedia('(pointer:coarse)').matches))setTimeout(()=>{if(!wasDismissed())showInstall()},1800)}if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/numora/sw.js').catch(()=>{});start(0);</script></body></html>
